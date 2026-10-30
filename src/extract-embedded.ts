@@ -22,11 +22,8 @@ export function extractEmbedded(code: string): string {
     (line) => line.trim().startsWith("import") && !line.includes("domo-actors"),
   );
 
-  let result = domoImports.join("\n");
-  if (otherImports.length > 0) {
-    result += "\n//...\n";
-  }
-  result += "\n" + embedded;
+  const header =
+    otherImports.length > 0 ? [...domoImports, "//..."] : domoImports;
 
-  return result;
+  return [...header, embedded].filter((part) => part !== "").join("\n");
 }

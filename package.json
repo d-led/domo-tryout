@@ -16,16 +16,16 @@
   },
   "dependencies": {
     "@syncedstore/core": "^0.6.0",
-    "domo-actors": "^1.1.0",
+    "domo-actors": "^1.2.4",
     "y-indexeddb": "^9.0.12",
     "y-webrtc": "^10.3.0",
-    "y-websocket": "^3.0.0"
+    "y-websocket": "^3.1.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.57.0",
-    "@vitest/ui": "^4.0.15",
-    "esbuild": "^0.27.1",
-    "prettier": "^3.7.4",
-    "vitest": "^4.0.15"
+    "@playwright/test": "^1.64.1",
+    "@vitest/ui": "^5.0.5",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.9.10",
+    "vitest": "^5.0.5"
   }
 }

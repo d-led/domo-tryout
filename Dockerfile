@@ -1,5 +1,5 @@
 # Build stage 1: Build frontend
-FROM node:22-alpine AS frontend-builder
+FROM node:26-alpine AS frontend-builder
 
 WORKDIR /build-frontend
 
@@ -28,7 +28,7 @@ RUN mkdir -p /build-output && \
     cp -r dist /build-output/dist
 
 # Build stage 2: Install server dependencies
-FROM node:22-alpine AS server-builder
+FROM node:26-alpine AS server-builder
 
 WORKDIR /build-server
 
@@ -40,7 +40,7 @@ RUN npm ci --only=production && \
     npm cache clean --force
 
 # Runtime stage
-FROM node:22-alpine
+FROM node:26-alpine
 
 # Use the existing node user (non-root, UID 1000)
 WORKDIR /app
